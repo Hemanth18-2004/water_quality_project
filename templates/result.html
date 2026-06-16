@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - HydroGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass-bg"></div>
+
+<div class="wrapper">
+    <header class="app-header">
+        <div class="logo">
+            <span class="icon">💧</span>
+            <h1>HydroGuard</h1>
+        </div>
+        <p class="subtitle">AI-Powered Water Potability & Risk Assessment Platform</p>
+    </header>
+
+    <main class="main-content">
+        <section class="result-section">
+            <!-- Determine theme based on risk -->
+            <div class="result-card {% if 'Safe' in result %}theme-safe{% else %}theme-unsafe{% endif %}">
+                <div class="result-badge-container">
+                    {% if 'Safe' in result %}
+                    <div class="status-badge safe">
+                        <span class="status-icon">✓</span>
+                    </div>
+                    {% else %}
+                    <div class="status-badge unsafe">
+                        <span class="status-icon">⚠</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="result-header">
+                    <h2>{{ result }}</h2>
+                    <span class="risk-indicator">{{ risk }}</span>
+                </div>
+
+                <hr class="card-divider">
+
+                <div class="confidence-container">
+                    <p class="confidence-label">Prediction Confidence</p>
+                    <div class="confidence-bar-outer">
+                        <div class="confidence-bar-inner" style="width: {{ prob }}%;"></div>
+                    </div>
+                    <p class="confidence-value">{{ prob }}%</p>
+                </div>
+
+                <div class="result-guidance">
+                    {% if 'Safe' in result %}
+                    <p>Based on our random forest ensemble model, this water sample demonstrates parameters within standard drinking levels. It presents low concentrations of contaminants and is classified as portable.</p>
+                    {% else %}
+                    <p><strong>Warning:</strong> Some of the chemical and physical characteristics exceed acceptable regulatory standards. This sample may contain elevated solids, sulfates, or disinfectant levels, representing a potential health hazard.</p>
+                    {% endif %}
+                </div>
+
+                <div class="result-actions">
+                    <a href="/" class="back-btn">
+                        <span class="btn-icon">↺</span>
+                        <span class="btn-text">Analyze Another Sample</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 HydroGuard. Intelligent Eco-Analytics Suite.</p>
+    </footer>
+</div>
+
+</body>
+</html>

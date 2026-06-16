@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroGuard - Smart Water Quality Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass-bg"></div>
+
+<div class="wrapper">
+    <header class="app-header">
+        <div class="logo">
+            <span class="icon">💧</span>
+            <h1>HydroGuard</h1>
+        </div>
+        <p class="subtitle">AI-Powered Water Potability & Risk Assessment Platform</p>
+    </header>
+
+    <main class="main-content">
+        <!-- Preset Cards Section -->
+        <section class="presets-section">
+            <h2>Select a Water Sample Preset</h2>
+            <p class="section-desc">Instantly load realistic analytical data to test the predictive model.</p>
+            
+            <div class="presets-grid">
+                <button class="preset-card safe" type="button" onclick="loadPreset('spring')">
+                    <span class="preset-icon">🏔️</span>
+                    <div class="preset-info">
+                        <h3>Mountain Spring</h3>
+                        <span class="badge safe">Likely Safe</span>
+                    </div>
+                </button>
+
+                <button class="preset-card safe" type="button" onclick="loadPreset('tap')">
+                    <span class="preset-icon">🚰</span>
+                    <div class="preset-info">
+                        <h3>Standard Tap Water</h3>
+                        <span class="badge safe">Likely Safe</span>
+                    </div>
+                </button>
+
+                <button class="preset-card unsafe" type="button" onclick="loadPreset('well')">
+                    <span class="preset-icon">🏭</span>
+                    <div class="preset-info">
+                        <h3>Contaminated Water</h3>
+                        <span class="badge unsafe">Likely Unsafe</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Predictor Form Section -->
+        <section class="form-section">
+            <form action="/predict" method="post" class="predict-form">
+                <div class="form-header">
+                    <h2>Water Chemistry Analysis</h2>
+                    <p>Modify the values below to evaluate the water safety indices.</p>
+                </div>
+
+                <div class="inputs-grid">
+                    <!-- pH -->
+                    <div class="input-group">
+                        <label for="pH">
+                            <span class="label-text">pH Level</span>
+                            <span class="tooltip-trigger" data-tooltip="Measure of acidity/alkalinity (0-14). Standard range: 6.5 - 8.5.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="pH" name="pH" placeholder="e.g. 7.2" required>
+                    </div>
+
+                    <!-- Hardness -->
+                    <div class="input-group">
+                        <label for="Hardness">
+                            <span class="label-text">Hardness (mg/L)</span>
+                            <span class="tooltip-trigger" data-tooltip="Concentration of calcium and magnesium minerals.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Hardness" name="Hardness" placeholder="e.g. 150" required>
+                    </div>
+
+                    <!-- Solids -->
+                    <div class="input-group">
+                        <label for="Solids">
+                            <span class="label-text">Solids (ppm)</span>
+                            <span class="tooltip-trigger" data-tooltip="Total Dissolved Solids (TDS). High values indicate high mineral content.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Solids" name="Solids" placeholder="e.g. 20000" required>
+                    </div>
+
+                    <!-- Chloramines -->
+                    <div class="input-group">
+                        <label for="Chloramines">
+                            <span class="label-text">Chloramines (ppm)</span>
+                            <span class="tooltip-trigger" data-tooltip="Disinfectant level in water. Typically below 4.0 ppm.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Chloramines" name="Chloramines" placeholder="e.g. 3.0" required>
+                    </div>
+
+                    <!-- Sulfate -->
+                    <div class="input-group">
+                        <label for="Sulfate">
+                            <span class="label-text">Sulfate (mg/L)</span>
+                            <span class="tooltip-trigger" data-tooltip="Naturally occurring minerals. High sulfate can cause laxative effects.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Sulfate" name="Sulfate" placeholder="e.g. 330" required>
+                    </div>
+
+                    <!-- Conductivity -->
+                    <div class="input-group">
+                        <label for="Conductivity">
+                            <span class="label-text">Conductivity (μS/cm)</span>
+                            <span class="tooltip-trigger" data-tooltip="Ability of water to conduct electrical current.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Conductivity" name="Conductivity" placeholder="e.g. 420" required>
+                    </div>
+
+                    <!-- Organic Carbon -->
+                    <div class="input-group">
+                        <label for="Organic_carbon">
+                            <span class="label-text">Organic Carbon (ppm)</span>
+                            <span class="tooltip-trigger" data-tooltip="Total Organic Carbon (TOC). High TOC suggests high biological load.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Organic_carbon" name="Organic_carbon" placeholder="e.g. 12" required>
+                    </div>
+
+                    <!-- Trihalomethanes -->
+                    <div class="input-group">
+                        <label for="Trihalomethanes">
+                            <span class="label-text">Trihalomethanes (μg/L)</span>
+                            <span class="tooltip-trigger" data-tooltip="Chlorination by-products. Recommended limit: below 80 μg/L.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Trihalomethanes" name="Trihalomethanes" placeholder="e.g. 60" required>
+                    </div>
+
+                    <!-- Turbidity -->
+                    <div class="input-group">
+                        <label for="Turbidity">
+                            <span class="label-text">Turbidity (NTU)</span>
+                            <span class="tooltip-trigger" data-tooltip="Measure of water clarity. Target range: 0.5 - 5.0 NTU.">ℹ️</span>
+                        </label>
+                        <input type="number" step="any" id="Turbidity" name="Turbidity" placeholder="e.g. 3.5" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Assess Safety Profile</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 HydroGuard. Intelligent Eco-Analytics Suite.</p>
+    </footer>
+</div>
+
+<script>
+    const presets = {
+        spring: {
+            pH: 7.20,
+            Hardness: 145.2,
+            Solids: 12000.5,
+            Chloramines: 2.10,
+            Sulfate: 290.4,
+            Conductivity: 360.5,
+            Organic_carbon: 8.5,
+            Trihalomethanes: 45.2,
+            Turbidity: 1.8
+        },
+        tap: {
+            pH: 7.48,
+            Hardness: 204.3,
+            Solids: 22000.0,
+            Chloramines: 5.60,
+            Sulfate: 326.9,
+            Conductivity: 436.3,
+            Organic_carbon: 14.2,
+            Trihalomethanes: 59.9,
+            Turbidity: 4.1
+        },
+        well: {
+            pH: 4.80,
+            Hardness: 280.5,
+            Solids: 39500.0,
+            Chloramines: 8.90,
+            Sulfate: 480.0,
+            Conductivity: 650.0,
+            Organic_carbon: 22.4,
+            Trihalomethanes: 105.0,
+            Turbidity: 5.5
+        }
+    };
+
+    function loadPreset(key) {
+        const data = presets[key];
+        if (!data) return;
+
+        // Populate form inputs
+        document.getElementById('pH').value = data.pH;
+        document.getElementById('Hardness').value = data.Hardness;
+        document.getElementById('Solids').value = data.Solids;
+        document.getElementById('Chloramines').value = data.Chloramines;
+        document.getElementById('Sulfate').value = data.Sulfate;
+        document.getElementById('Conductivity').value = data.Conductivity;
+        document.getElementById('Organic_carbon').value = data.Organic_carbon;
+        document.getElementById('Trihalomethanes').value = data.Trihalomethanes;
+        document.getElementById('Turbidity').value = data.Turbidity;
+
+        // Add visual feedback
+        const cards = document.querySelectorAll('.preset-card');
+        cards.forEach(card => card.classList.remove('active'));
+        
+        // Find which card was clicked
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
